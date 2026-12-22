@@ -1,0 +1,152 @@
+Paper-window printouts (t0 = 20, T = 200, dt = 1, rho = 1e8). Earlier runs (N = 10-96 at 10,000 iterations) were not saved to files.
+
+======================================================================
+pw_N96_it1000.txt
+======================================================================
+out = lowrank_lmi(96, struct('t0',20,'T',200,'rho',1e8,'maxit',1000));
+N = 96: 180 matrices A_j (188x188), 179 dynamics LMIs | blocks decoupled: working on the 94x94 velocity block
+closed-form lower bound 129326.151173 (start step 1, end step 111) | 82s
+   iteration 1000: dual value 179684.27250631
+start step 1: optimizer value 179684.272506 | RIGOROUS lower bound 179684.269917 (repaired 1.7e-08) | 1000 iterations, 1092 evaluations | 333s
+directions per step: 1 to 12 | 339s
+
+RESULT for N = 96
+  rigorous lower bound      = 179684.268120
+  valid upper bound (gamma) = 179686.089464
+  relative gap              = 1.01e-05
+  full-size check (188x188): max eig M_j = -2.57e-09, eig P in [1-2.3e-11, 179686.088112] before scaling
+  P_j scaled by 1+7.5e-09 so P_j >= I holds with round-off bound 7.5e-09 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 179686.088558, max slack -1.5e-10, largest LMI 30x30, solver 262.2s (Successfully solved (MOSEK-SDP))
+  total time 687.7 s | peak memory 9.83 GB (this run used about 8.73 GB)
+diary off
+
+======================================================================
+pw_N192.txt
+======================================================================
+out = lowrank_lmi(192, struct('t0',20,'T',200,'rho',1e8));
+N = 192: 180 matrices A_j (380x380), 179 dynamics LMIs | blocks decoupled: working on the 190x190 velocity block
+closed-form lower bound 134323.217537 (start step 1, end step 111) | 98s
+   iteration 1000: dual value 187360.55641280
+   iteration 2000: dual value 187360.64768236
+   iteration 3000: dual value 187360.67667332
+   iteration 4000: dual value 187360.83241764
+   iteration 5000: dual value 187361.08671639
+   iteration 6000: dual value 187361.25526139
+   iteration 7000: dual value 187361.35320468
+   iteration 8000: dual value 187361.43331631
+   iteration 9000: dual value 187361.47653295
+   iteration 10000: dual value 187361.49804640
+start step 1: optimizer value 187361.498046 | RIGOROUS lower bound 187361.475559 (repaired 1.5e-07) | 10000 iterations, 10734 evaluations | 34989s
+directions per step: 1 to 12 | 35024s
+
+RESULT for N = 192
+  rigorous lower bound      = 187361.473685
+  valid upper bound (gamma) = 187362.233257
+  relative gap              = 4.05e-06
+  full-size check (380x380): max eig M_j = -5.65e-09, eig P in [1-4.4e-11, 187362.230287] before scaling
+  P_j scaled by 1+1.6e-08 so P_j >= I holds with round-off bound 1.6e-08 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 187362.231336, max slack -3.4e-10, largest LMI 30x30, solver 302.6s (Successfully solved (MOSEK-SDP))
+  total time 35434.3 s | peak memory 10.24 GB (this run used about 9.27 GB)
+diary off
+
+======================================================================
+pw_N300.txt
+======================================================================
+out = lowrank_lmi(300, struct('t0',20,'T',200,'rho',1e8,'maxit',1000));
+N = 300: 180 matrices A_j (596x596), 179 dynamics LMIs | blocks decoupled: working on the 298x298 velocity block
+closed-form lower bound 135775.922832 (start step 1, end step 111) | 2954s
+   iteration 1000: dual value 189621.25856061
+start step 1: optimizer value 189621.258561 | RIGOROUS lower bound 189621.225611 (repaired 2.5e-07) | 1000 iterations, 1080 evaluations | 3154s
+directions per step: 1 to 12 | 3173s
+
+RESULT for N = 300
+  rigorous lower bound      = 189621.223715
+  valid upper bound (gamma) = 189622.955263
+  relative gap              = 9.13e-06
+  full-size check (596x596): max eig M_j = -4.14e-09, eig P in [1-4.0e-11, 189622.950497] before scaling
+  P_j scaled by 1+2.5e-08 so P_j >= I holds with round-off bound 2.5e-08 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 189622.951273, max slack -2.4e-10, largest LMI 30x30, solver 91.0s (Successfully solved (MOSEK-SDP))
+  total time 3319.0 s | peak memory 11.16 GB (this run used about 10.16 GB)
+diary off
+
+======================================================================
+pw_N500.txt
+======================================================================
+out = lowrank_lmi(500, struct('t0',20,'T',200,'rho',1e8,'maxit',1000));
+N = 500: 180 matrices A_j (996x996), 179 dynamics LMIs | blocks decoupled: working on the 498x498 velocity block
+closed-form lower bound 136677.731756 (start step 1, end step 111) | 4492s
+   iteration 1000: dual value 191036.59794103
+start step 1: optimizer value 191036.597941 | RIGOROUS lower bound 191036.401097 (repaired 1.7e-06) | 1000 iterations, 1111 evaluations | 5441s
+directions per step: 1 to 12 | 5610s
+
+RESULT for N = 500
+  rigorous lower bound      = 191036.399187
+  valid upper bound (gamma) = 191038.458311
+  relative gap              = 1.08e-05
+  full-size check (996x996): max eig M_j = -1.77e-09, eig P in [1-5.5e-11, 191038.450229] before scaling
+  P_j scaled by 1+4.2e-08 so P_j >= I holds with round-off bound 4.2e-08 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 191038.450570, max slack -1.1e-10, largest LMI 30x30, solver 168.8s (Successfully solved (MOSEK-SDP))
+  total time 6097.2 s | peak memory 10.71 GB (this run used about 9.71 GB)
+diary off
+
+======================================================================
+pw_N32_dt05.txt  (dt = 0.5)
+======================================================================
+out = lowrank_lmi(32, struct('t0',20,'T',200,'dt',0.5,'rho',1e8,'maxit',1000));
+N = 32: 360 matrices A_j (60x60), 359 dynamics LMIs | blocks decoupled: working on the 30x30 velocity block
+closed-form lower bound 92256.355699 (start step 1, end step 220) | 71s
+   iteration 1000: dual value 106436.02705766
+start step 1: optimizer value 106436.027058 | RIGOROUS lower bound 106436.027038 (repaired 4.0e-10) | 1000 iterations, 1092 evaluations | 351s
+directions per step: 1 to 12 | 352s
+
+RESULT for N = 32
+  rigorous lower bound      = 106436.025974
+  valid upper bound (gamma) = 106437.635155
+  relative gap              = 1.51e-05
+  full-size check (60x60): max eig M_j = -1.24e-08, eig P in [1-8.7e-12, 106437.635003] before scaling
+  P_j scaled by 1+1.4e-09 so P_j >= I holds with round-off bound 1.4e-09 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 106437.635683, max slack -2.1e-10, largest LMI 30x30, solver 237.0s (Successfully solved (MOSEK-SDP))
+  total time 1748.6 s | peak memory 19.01 GB (this run used about 18.01 GB)
+diary off
+
+======================================================================
+pw_N32_dt02.txt  (dt = 0.2, maxit = 1000)
+======================================================================
+out = lowrank_lmi(32, struct('t0',20,'T',200,'dt',0.2,'rho',1e8,'maxit',1000));
+N = 32: 900 matrices A_j (60x60), 899 dynamics LMIs | blocks decoupled: working on the 30x30 velocity block
+closed-form lower bound 86767.910786 (start step 1, end step 550) | 894s
+   iteration 1000: dual value 91650.11074723
+start step 1: optimizer value 91650.110747 | RIGOROUS lower bound 91650.110715 (repaired 1.9e-09) | 1000 iterations, 1124 evaluations | 1500s
+directions per step: 1 to 12 | 1500s
+
+RESULT for N = 32
+  rigorous lower bound      = 91650.109798
+  valid upper bound (gamma) = 91660.352179
+  relative gap              = 1.12e-04
+  full-size check (60x60): max eig M_j = -5.72e-08, eig P in [1-7.6e-12, 91660.352066] before scaling
+  P_j scaled by 1+1.2e-09 so P_j >= I holds with round-off bound 1.2e-09 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 91660.352967, max slack -3.4e-10, largest LMI 30x30, solver 1635.8s (Successfully solved (MOSEK-SDP))
+  total time 3460.7 s | peak memory 25.85 GB (this run used about 24.86 GB)
+diary off
+
+======================================================================
+pw_N32_dt02_it3000.txt  (dt = 0.2, maxit = 3000)
+======================================================================
+out = lowrank_lmi(32, struct('t0',20,'T',200,'dt',0.2,'rho',1e8,'maxit',3000));
+N = 32: 900 matrices A_j (60x60), 899 dynamics LMIs | blocks decoupled: working on the 30x30 velocity block
+closed-form lower bound 86767.910786 (start step 1, end step 550) | 696s
+   iteration 1000: dual value 91650.11074723
+   iteration 2000: dual value 91655.44733214
+   iteration 3000: dual value 91656.13038941
+start step 1: optimizer value 91656.130389 | RIGOROUS lower bound 91656.130365 (repaired 1.4e-09) | 3000 iterations, 3373 evaluations | 1041s
+directions per step: 1 to 12 | 1041s
+
+RESULT for N = 32
+  rigorous lower bound      = 91656.129448
+  valid upper bound (gamma) = 91661.362989
+  relative gap              = 5.71e-05
+  full-size check (60x60): max eig M_j = -7.77e-08, eig P in [1-9.3e-12, 91661.362876] before scaling
+  P_j scaled by 1+1.2e-09 so P_j >= I holds with round-off bound 1.2e-09 | rho 1e+08, 1 SDP attempt(s)
+  SDP: gamma 91661.364138, max slack -4.1e-10, largest LMI 30x30, solver 264.4s (Successfully solved (MOSEK-SDP))
+  total time 1462.9 s | peak memory 22.53 GB (this run used about 21.53 GB)
+diary off

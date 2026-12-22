@@ -1,0 +1,15 @@
+N,dt,iterations,LB,gamma,gap,paper_gamma,time_s,peak_GB,run_GB,paper_time_s,paper_mem_GB,note
+10,1,10000,216175.420491174,221276.996,2.31e-02,,,,,,,run by the verification (original code); time not recorded
+12,1,10000,161747.986660159,164126.26,1.45e-02,,,,,,,run by the verification (original code); time not recorded
+16,1,10000,102526.183452555,102534.19,7.81e-05,,,,,,,run by the verification (original code); time not recorded
+24,1,10000,121847.129993,121847.689107,4.59e-06,121847.188985181,660,7.6,,4861.81,21.32,bounds from fixed-code re-run; time/memory approx. from lowrank_report.pdf (11 min)
+32,1,10000,140027.40804185,140029.5086330979,1.50e-05,140027.53972288,1020,9.8,,13354.93,67.68,bounds certified by the verification (64-digit); time/memory approx. from lowrank_report.pdf (17 min)
+48,1,10000,160480.888749871,160483.65703810388,1.72e-05,160484.368332096,1020,11.1,,272660.37,539.58,bounds certified by the verification; time/memory approx. from lowrank_report.pdf; memory is session peak after N=32
+96,1,10000,179685.397756,179686.975203,8.78e-06,,2222.3,6.33,5.33,,,original code (before the fix)
+96,1,1000,179684.26812,179686.089464,1.01e-05,,687.7,9.83,8.73,,,"MATLAB not restarted, so memory includes earlier work"
+192,1,10000,187361.473685,187362.233257,4.05e-06,,35434.3,10.24,9.27,,,time likely inflated by sleep or throttling
+300,1,1000,189621.223715,189622.955263,9.13e-06,,3319.0,11.16,10.16,,,
+500,1,1000,191036.399187,191038.458311,1.08e-05,,6097.2,10.71,9.71,,,
+32,0.5,1000,106436.025974,106437.635155,1.51e-05,106436.9075878,1748.6,19.01,18.01,41247.93,189.31,first run with dt < 1
+32,0.2,1000,91650.109798,91660.352179,1.12e-04,91658.6357668944,3460.7,25.85,24.86,112825.82,367.37,superseded by the 3000-iteration run; its gamma (91660.352179) is still a valid upper bound
+32,0.2,3000,91656.129448,91661.362989,5.71e-05,91658.6357668944,1462.9,22.53,21.53,112825.82,367.37,"both bounds round to 9.166e4; with the 1000-iteration gamma the bracket is [91656.129, 91660.352]"
