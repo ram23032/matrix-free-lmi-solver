@@ -50,11 +50,11 @@ The printout shows the lower bound, the upper bound γ, the gap between them and
 
 The idea behind the solver is that each P_j only needs to differ from the identity in a handful of directions at each time step. The solver first builds a lower bound by optimizing a rank-4 point of the dual problem with L-BFGS, and then it recomputes that bound from scratch so the number does not depend on the optimizer being right. The same dual point tells it which directions matter, usually between 1 and 12 per step. With those directions fixed, one small SDP finds P_j = I + U_j S_j U_jᴴ, and a Schur complement shrinks each dynamics constraint to at most 30 × 30 without any approximation. At the end, the code checks the result against every original constraint at full size and rounds γ up to cover floating-point error.
 
-Because kz = 0 in these cases, the velocity and vorticity parts of A_j are completely decoupled. The solver works on the velocity block alone, which halves the problem size, and it only uses the full matrices for the final check. `docs/code_guide.pdf` walks through the code line by line, and `docs/lowrank_report.pdf` is the full write-up.
+Because kz = 0 in these cases, the velocity and vorticity parts of A_j are completely decoupled. The solver works on the velocity block alone, which halves the problem size, and it only uses the full matrices for the final check. `docs/code_guide.pdf` walks through the code line by line.
 
 ## Verification
 
-Before relying on these results, I ran an automated adversarial verification of the code. Three independent checkers, each written from scratch instead of reusing my helper functions, tried to show that the solver was solving a different problem or reporting bounds that do not hold. They confirmed that my A_j match the baseline's to 2.9e-14 and that every reported γ still holds when rechecked in 64-digit arithmetic. The lower bound was also rebuilt independently from the dual problem. The review found three small issues, which I fixed and documented in `docs/CHANGES.md`. The full report is in `verification/REPORT.md`.
+Before relying on these results, I ran an automated adversarial verification of the code. Three independent checkers, each written from scratch instead of reusing my helper functions, tried to show that the solver was solving a different problem or reporting bounds that do not hold. They confirmed that my A_j match the baseline's to 2.9e-14 and that every reported γ still holds when rechecked in 64-digit arithmetic. The lower bound was also rebuilt independently from the dual problem. The review found three small issues, which I have since fixed. Both bounds are now rounded outward to cover floating-point error, and a run that fails the full-size check now raises the penalty and retries, returning NaN if it still fails. The full report is in `verification/REPORT.md`.
 
 ## Repository layout
 
@@ -66,8 +66,6 @@ Before relying on these results, I ran an automated adversarial verification of 
 | `results/paper_window_log.txt` | saved MATLAB printouts |
 | `docs/results_summary.pdf` | results tables and notes |
 | `docs/code_guide.pdf` | concepts and a line-by-line walkthrough of the code |
-| `docs/lowrank_report.pdf` | the full report on the method and results |
-| `docs/CHANGES.md` | fixes made after the verification |
 | `verification/` | the verification report and the checkers' findings |
 | `archive/colgen/` | my earlier column-generation method, which this solver replaced |
 
